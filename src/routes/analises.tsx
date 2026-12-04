@@ -8,7 +8,24 @@ import { useAllVocab } from "@/hooks/useVocab";
 import { buscarPacientesParaAnalise, buscarRelacoesPaciente } from "@/lib/patient-data";
 
 export const Route = createFileRoute("/analises")({
-  head: () => ({ meta: [{ title: "Análises — NeuroVet Casos" }] }),
+  head: () => ({
+    meta: [
+      { title: "Análises — NeuroVet Casos" },
+      {
+        name: "description",
+        content:
+          "Analise a distribuição de regiões neurológicas, suspeitas e diagnósticos dos casos veterinários.",
+      },
+      { property: "og:title", content: "Análises — NeuroVet Casos" },
+      {
+        property: "og:description",
+        content:
+          "Distribuição de regiões neurológicas, suspeitas e diagnósticos dos casos veterinários.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Analises,
 });
 

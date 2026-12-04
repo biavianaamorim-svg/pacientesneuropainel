@@ -20,6 +20,8 @@ export const Route = createFileRoute("/importar")({
         name: "description",
         content: "Importe casos em CSV ou XLSX sem duplicar os que já estão cadastrados.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:title", content: "Importar planilha — NeuroVet Casos" },
       {
         property: "og:description",
@@ -190,8 +192,7 @@ function Importar() {
             <div className="surface space-y-3 p-6">
               <p className="text-sm">
                 <strong>{linhas.length}</strong> linhas na planilha ·{" "}
-                <strong>{novas.length}</strong> novas ·{" "}
-                <strong>{repetidas}</strong> já cadastradas
+                <strong>{novas.length}</strong> novas · <strong>{repetidas}</strong> já cadastradas
               </p>
               <p className="text-xs text-muted-foreground">
                 A comparação usa o código de origem quando existe; caso contrário, nome do paciente

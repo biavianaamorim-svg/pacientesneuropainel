@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Download } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { ExcelExportButton } from "@/components/ExcelExportButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -25,13 +26,16 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Painel com filtros combináveis por região neurológica, suspeita, diagnóstico e desfecho.",
+          "Painel com filtros por região, suspeita, diagnóstico e desfecho e exportação dos pacientes para Excel.",
       },
       { property: "og:title", content: "Painel de casos — NeuroVet Casos" },
       {
         property: "og:description",
-        content: "Filtros combináveis e exportação em CSV dos casos neurológicos.",
+        content:
+          "Filtre os casos neurológicos e exporte pacientes, suspeitas, diagnósticos e exames para Excel ou CSV.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Painel,
@@ -237,9 +241,30 @@ function Painel() {
               {filtrados.length} casos na visualização · {abertos} em aberto
             </p>
           </div>
-          <Button className="rounded-full" onClick={exportarCSV} disabled={!filtrados.length}>
-            <Download className="size-4" /> Exportar CSV
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <ExcelExportButton
+              patients={filtrados}
+              names={nomePorId}
+              disabled={
+                dados.isFetching ||
+                dados.isError ||
+                regioes.isFetching ||
+                suspeitas.isFetching ||
+                diagnosticos.isFetching ||
+                regioes.isError ||
+                suspeitas.isError ||
+                diagnosticos.isError
+              }
+            />
+            <Button
+              variant="outline"
+              className="rounded-full"
+              onClick={exportarCSV}
+              disabled={!filtrados.length}
+            >
+              <Download className="size-4" /> Exportar CSV
+            </Button>
+          </div>
         </div>
 
         <div className="surface space-y-6 p-6">

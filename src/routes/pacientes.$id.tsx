@@ -32,6 +32,8 @@ export const Route = createFileRoute("/pacientes/$id")({
       { name: "description", content: "Ficha única com autosave de caso neurológico." },
       { property: "og:title", content: "Ficha do paciente — NeuroVet Casos" },
       { property: "og:description", content: "Ficha única com autosave de caso neurológico." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: PacienteDetalhe,
@@ -129,7 +131,8 @@ function PacienteDetalhe() {
 
   const toggleLink = useMutation({
     mutationFn: async (args: {
-      tabela: "patient_regions" | "patient_suspicions" | "patient_main_suspicions" | "patient_diagnoses";
+      tabela:
+        "patient_regions" | "patient_suspicions" | "patient_main_suspicions" | "patient_diagnoses";
       coluna: "region_id" | "suspicion_id" | "diagnosis_id";
       valor: string;
       ativo: boolean;
@@ -183,9 +186,7 @@ function PacienteDetalhe() {
       // Regras automáticas de status a partir das categorias de diagnóstico
       if (args.tabela === "patient_diagnoses") {
         const atuais = links.data?.diagnosticos ?? [];
-        const novos = args.ativo
-          ? atuais.filter((d) => d !== args.valor)
-          : [...atuais, args.valor];
+        const novos = args.ativo ? atuais.filter((d) => d !== args.valor) : [...atuais, args.valor];
         const desfecho = paciente.data?.desfecho;
         const novoStatus: Patient["status_diagnostico"] | null = novos.length
           ? "fechado"
@@ -247,7 +248,9 @@ function PacienteDetalhe() {
               size="sm"
               className="rounded-full"
               disabled={!anterior}
-              onClick={() => anterior && navigate({ to: "/pacientes/$id", params: { id: anterior } })}
+              onClick={() =>
+                anterior && navigate({ to: "/pacientes/$id", params: { id: anterior } })
+              }
             >
               <ArrowLeft className="size-4" /> Anterior em aberto
             </Button>
@@ -449,9 +452,7 @@ function PacienteDetalhe() {
               <p className="mb-2 font-medium">Textos originais da planilha</p>
               {p.neurolocalizacao_texto && <p>Neurolocalização: {p.neurolocalizacao_texto}</p>}
               {p.suspeitas_texto && <p>Suspeitas: {p.suspeitas_texto}</p>}
-              {p.diagnostico_importado_texto && (
-                <p>Diagnóstico: {p.diagnostico_importado_texto}</p>
-              )}
+              {p.diagnostico_importado_texto && <p>Diagnóstico: {p.diagnostico_importado_texto}</p>}
             </div>
           )}
 
@@ -621,9 +622,7 @@ function CampoTexto({
 
 function CampoArea({ value, onSave }: { value: string | null; onSave: (v: string) => void }) {
   const { local, change } = useDebouncedSave(value, onSave);
-  return (
-    <Textarea className="min-h-24" value={local} onChange={(e) => change(e.target.value)} />
-  );
+  return <Textarea className="min-h-24" value={local} onChange={(e) => change(e.target.value)} />;
 }
 
 function CampoData({

@@ -19,6 +19,8 @@ export const Route = createFileRoute("/auth")({
         property: "og:description",
         content: "Acesse a gestão de casos neurológicos veterinários.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AuthPage,
@@ -94,9 +96,7 @@ function AuthPage() {
             <Brain className="size-6" />
           </span>
           <h1 className="text-2xl font-semibold">NeuroVet Casos</h1>
-          <p className="text-sm text-muted-foreground">
-            Gestão de casos neurológicos veterinários
-          </p>
+          <p className="text-sm text-muted-foreground">Gestão de casos neurológicos veterinários</p>
         </div>
 
         <form onSubmit={enviar} className="surface space-y-4 p-6">

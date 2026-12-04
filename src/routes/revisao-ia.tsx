@@ -26,6 +26,8 @@ export const Route = createFileRoute("/revisao-ia")({
         property: "og:description",
         content: "Aplique as regras de palavras-chave a todos os casos já cadastrados.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: RevisaoIA,

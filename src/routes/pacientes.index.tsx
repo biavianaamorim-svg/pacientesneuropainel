@@ -20,6 +20,8 @@ export const Route = createFileRoute("/pacientes/")({
         property: "og:description",
         content: "Lista de pacientes neurológicos com busca rápida.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: PacientesPage,
@@ -131,12 +133,8 @@ function PacientesPage() {
               <span className="min-w-40 flex-1 font-medium">{p.paciente}</span>
               <span className="min-w-32 text-sm text-muted-foreground">{p.tutor ?? "—"}</span>
               <span className="text-sm text-muted-foreground">{p.especie ?? "—"}</span>
-              <span className="text-sm text-muted-foreground">
-                {mesesParaTexto(p.idade_meses)}
-              </span>
-              <Badge
-                className={`rounded-full border-0 ${statusTone[p.status_diagnostico] ?? ""}`}
-              >
+              <span className="text-sm text-muted-foreground">{mesesParaTexto(p.idade_meses)}</span>
+              <Badge className={`rounded-full border-0 ${statusTone[p.status_diagnostico] ?? ""}`}>
                 {p.status_diagnostico.replace("_", " ")}
               </Badge>
             </Link>
