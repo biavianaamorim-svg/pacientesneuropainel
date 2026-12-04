@@ -119,17 +119,20 @@ function Painel() {
     const d = dados.data;
     if (!d) return [];
     const regPorPac = new Map<string, string[]>();
-    d.regioes.forEach((r) =>
-      regPorPac.set(r.patient_id, [...(regPorPac.get(r.patient_id) ?? []), r.region_id]),
-    );
+    d.regioes.forEach((r) => {
+      if (!r.region_id) return;
+      regPorPac.set(r.patient_id, [...(regPorPac.get(r.patient_id) ?? []), r.region_id]);
+    });
     const susPorPac = new Map<string, string[]>();
-    d.suspeitas.forEach((r) =>
-      susPorPac.set(r.patient_id, [...(susPorPac.get(r.patient_id) ?? []), r.suspicion_id]),
-    );
+    d.suspeitas.forEach((r) => {
+      if (!r.suspicion_id) return;
+      susPorPac.set(r.patient_id, [...(susPorPac.get(r.patient_id) ?? []), r.suspicion_id]);
+    });
     const diaPorPac = new Map<string, string[]>();
-    d.diagnosticos.forEach((r) =>
-      diaPorPac.set(r.patient_id, [...(diaPorPac.get(r.patient_id) ?? []), r.diagnosis_id]),
-    );
+    d.diagnosticos.forEach((r) => {
+      if (!r.diagnosis_id) return;
+      diaPorPac.set(r.patient_id, [...(diaPorPac.get(r.patient_id) ?? []), r.diagnosis_id]);
+    });
 
     return d.pacientes
       .map((p) => ({
